@@ -41,7 +41,7 @@ export default function Hero() {
             <div className="absolute bottom-10 left-10 z-20 hidden md:flex flex-col gap-1 text-white/20 font-mono text-[8px] uppercase tracking-[0.4em] items-start">
                 <div className="flex items-center gap-2 text-white/40">
                     <div className="w-1 h-1 rounded-full bg-green-500 animate-pulse" />
-                    <span className="font-mono tracking-widest pt-0.5">AGENT-092-ACTIVE</span>
+                    <span className="font-mono tracking-widest pt-0.5">QUANIX-NODE-092</span>
                 </div>
             </div>
 

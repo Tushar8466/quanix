@@ -8,9 +8,9 @@ export default function Navbar() {
             {/* Logo */}
             <div className="flex items-center gap-3 group cursor-pointer">
                 <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center font-tourney text-black text-xl font-black rotate-[-10deg] group-hover:rotate-0 transition-transform duration-300 shadow-[0_0_20px_rgba(255,255,255,0.4)]">
-                    A
+                    Q
                 </div>
-                <span className="font-tourney text-white text-xl uppercase tracking-[0.2em] font-medium pt-1">Agentic</span>
+                <span className="font-tourney text-white text-xl uppercase tracking-[0.2em] font-medium pt-1">Quanix</span>
             </div>
 
             {/* Navigation Links */}
