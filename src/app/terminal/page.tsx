@@ -6,49 +6,49 @@ import Link from 'next/link';
 
 // Dynamically import ChartJS dependencies to avoid SSR window errors in Next.js
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  TimeScale,
+    Chart as ChartJS,
+    CategoryScale,
+    LinearScale,
+    PointElement,
+    LineElement,
+    Title,
+    Tooltip,
+    Legend,
+    TimeScale,
 } from 'chart.js';
 import { Line, Chart } from 'react-chartjs-2';
 import 'chartjs-adapter-date-fns';
 import { CandlestickController, CandlestickElement } from 'chartjs-chart-financial';
 
 ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  TimeScale,
-  CandlestickController,
-  CandlestickElement
+    CategoryScale,
+    LinearScale,
+    PointElement,
+    LineElement,
+    Title,
+    Tooltip,
+    Legend,
+    TimeScale,
+    CandlestickController,
+    CandlestickElement
 );
 
 interface StockData {
-  price: number;
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-  action: string;
-  holding: number;
+    price: number;
+    open: number;
+    high: number;
+    low: number;
+    close: number;
+    action: string;
+    holding: number;
 }
 
 interface TelemetryNode {
-  step: number;
-  cash: number;
-  portfolio_value: number;
-  stocks: Record<string, StockData>;
-  reward: number;
+    step: number;
+    cash: number;
+    portfolio_value: number;
+    stocks: Record<string, StockData>;
+    reward: number;
 }
 
 export default function Terminal() {
@@ -86,7 +86,7 @@ export default function Terminal() {
 
     // Data Transformation for Charts
     const currentTick = displayLogs.length > 0 ? displayLogs[displayLogs.length - 1].step : 0;
-    
+
     // 1. AAPL Candlestick Data
     const aaplCandles = displayLogs.map((log) => {
         const d = new Date(new Date('2024-01-01').getTime() + (log.step * 24 * 60 * 60 * 1000));
@@ -96,7 +96,7 @@ export default function Terminal() {
         const h = stock?.high || stock?.price * 1.01;
         const l = stock?.low || stock?.price * 0.99;
         const c = stock?.close || stock?.price;
-        
+
         return {
             x: d.valueOf(),
             o: o,
@@ -175,9 +175,9 @@ export default function Terminal() {
         <div className="min-h-screen bg-[#050505] text-green-500 font-mono p-4 md:p-6 flex flex-col pt-32 md:pt-40 select-none">
             {/* Ambient Backgrounds */}
             <div className="fixed top-0 left-0 w-[50vw] h-[50vw] bg-green-500/5 blur-[120px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-            
-            <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col h-full gap-4 mt-8">
-                
+
+            <div className="max-w-[1400px] mx-auto w-full relative z-10 flex flex-col h-full gap-4 mt-12">
+
                 {/* Header */}
                 <div className="flex items-center justify-between pb-2 border-b border-white/10">
                     <div className="flex items-center gap-4">
@@ -217,28 +217,28 @@ export default function Terminal() {
                     <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-[75vh]">
                         {/* LEFT COLUMN: CHARTS Container */}
                         <div className="col-span-1 lg:col-span-3 flex flex-col gap-4">
-                            
+
                             {/* Dashboard Stats (Top Bar) */}
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 <div className="bg-white/5 border border-white/10 p-4 rounded-lg shadow-[0_0_30px_rgba(255,255,255,0.02)]">
                                     <div className="text-[9px] text-white/40 uppercase tracking-widest mb-1">Portfolio (Net)</div>
-                                    <div className="text-xl text-white font-bold">${displayLogs[displayLogs.length-1].portfolio_value.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits:2})}</div>
+                                    <div className="text-xl text-white font-bold">${displayLogs[displayLogs.length - 1].portfolio_value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
                                 </div>
                                 <div className="bg-white/5 border border-white/10 p-4 rounded-lg shadow-[0_0_30px_rgba(255,255,255,0.02)]">
                                     <div className="text-[9px] text-white/40 uppercase tracking-widest mb-1">Uninvested Cash</div>
-                                    <div className="text-xl text-white font-bold">${displayLogs[displayLogs.length-1].cash.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits:2})}</div>
+                                    <div className="text-xl text-white font-bold">${displayLogs[displayLogs.length - 1].cash.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
                                 </div>
                                 <div className="bg-white/5 border border-white/10 p-4 rounded-lg shadow-[0_0_30px_rgba(255,255,255,0.02)] border-b-2 border-b-green-500">
                                     <div className="text-[9px] text-white/40 uppercase tracking-widest mb-1">Simulation Tick</div>
                                     <div className="text-xl text-white font-bold flex items-center gap-2">
-                                        Day {displayLogs[displayLogs.length-1].step}
+                                        Day {displayLogs[displayLogs.length - 1].step}
                                         <Activity className="w-3 h-3 text-green-500/50 animate-pulse" />
                                     </div>
                                 </div>
                                 <div className="bg-white/5 border border-white/10 p-4 rounded-lg shadow-[0_0_30px_rgba(255,255,255,0.02)]">
                                     <div className="text-[9px] text-white/40 uppercase tracking-widest mb-1">Cum. Reward</div>
-                                    <div className={`text-xl font-bold ${displayLogs[displayLogs.length-1].reward >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                                        {displayLogs[displayLogs.length-1].reward.toFixed(4)}
+                                    <div className={`text-xl font-bold ${displayLogs[displayLogs.length - 1].reward >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                                        {displayLogs[displayLogs.length - 1].reward.toFixed(4)}
                                     </div>
                                 </div>
                             </div>
@@ -257,17 +257,17 @@ export default function Terminal() {
                         </div>
 
                         {/* RIGHT COLUMN: Terminal Stream Window */}
-                        <div 
+                        <div
                             ref={scrollRef}
                             className="col-span-1 bg-black border border-white/10 rounded-lg p-4 overflow-y-auto font-mono text-[10px] shadow-[inset_0_0_30px_rgba(0,0,0,0.9)] custom-scrollbar"
                         >
                             <div className="text-white/20 mb-4 pb-2 border-b border-white/10 tracking-widest sticky top-0 bg-black z-10 uppercase text-[9px]">
                                 Real-time Execution Feed
                             </div>
-                            
+
                             {loading ? (
                                 <div className="flex items-center justify-center h-full text-white/30 tracking-widest uppercase">
-                                    <Cpu className="w-4 h-4 animate-spin mr-3 opacity-50" /> 
+                                    <Cpu className="w-4 h-4 animate-spin mr-3 opacity-50" />
                                     Awaiting Core...
                                 </div>
                             ) : (
