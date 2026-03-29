@@ -1,6 +1,33 @@
-import Spline from '@splinetool/react-spline/next';
+"use client";
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Spline from '@splinetool/react-spline';
 
 export default function Hero() {
+    const [syncing, setSyncing] = useState(false);
+    const [status, setStatus] = useState("QUANIX-NODE-092");
+    const router = useRouter();
+
+    const handleSync = async () => {
+        setSyncing(true);
+        setStatus("SYNCING_ENVIRONMENT...");
+        try {
+            await fetch('http://localhost:8000/simulate', { method: 'POST' });
+            setStatus("AGENT_SYNC_AUTHORIZED");
+            setTimeout(() => {
+                setStatus("ROUTING_TO_TERMINAL");
+                router.push('/terminal');
+            }, 1000);
+        } catch (error) {
+            console.error('Failed to sync with ZeroEmotion:', error);
+            setStatus("NODE_OFFLINE");
+            setTimeout(() => setStatus("QUANIX-NODE-092"), 3000);
+        } finally {
+            setSyncing(false);
+        }
+    };
+
     return (
         <section className="relative w-full h-screen overflow-hidden bg-black flex items-center justify-center">
             {/* 3D Spline Interactive Layer */}
@@ -24,12 +51,16 @@ export default function Hero() {
 
             {/* Action Buttons - Centered at the bottom */}
             <div className="absolute bottom-20 md:bottom-28 z-10 flex flex-col items-center gap-6 px-10">
-                <div className="font-tourney px-5 py-1 text-[9px] font-semibold tracking-widest text-[#94a3b8] uppercase bg-white/5 rounded-full border border-white/10 backdrop-blur-md">
+                <div className="font-tourney px-5 py-1 text-[9px] font-semibold tracking-widest text-[#94a3b8] uppercase bg-white/5 rounded-full border border-white/10 backdrop-blur-md pointer-events-none">
                     Autonomous Intelligence • Global Signal
                 </div>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-                    <button className="px-10 py-3.5 bg-white text-black font-black font-tourney text-[9px] uppercase tracking-[0.2em] rounded-full transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(255,255,255,0.2)] cursor-pointer">
-                        Sync Terminal
+                    <button 
+                        onClick={handleSync}
+                        disabled={syncing}
+                        className={`px-10 py-3.5 ${syncing ? 'bg-white/20 text-white/50 cursor-not-allowed' : 'bg-white text-black hover:scale-105 active:scale-95'} font-black font-tourney text-[9px] uppercase tracking-[0.2em] rounded-full transition-all shadow-[0_0_40px_rgba(255,255,255,0.2)]`}
+                    >
+                        {syncing ? 'Syncing...' : 'Sync Terminal'}
                     </button>
                     <button className="px-10 py-3.5 bg-white/5 hover:bg-white/10 text-white font-bold font-tourney text-[9px] uppercase tracking-[0.2em] rounded-full border border-white/20 backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer">
                         View Models
@@ -38,14 +69,14 @@ export default function Hero() {
             </div>
 
             {/* Telemetry HUD (Bottom Sides) */}
-            <div className="absolute bottom-10 left-10 z-20 hidden md:flex flex-col gap-1 text-white/20 font-mono text-[8px] uppercase tracking-[0.4em] items-start">
+            <div className="absolute bottom-10 left-10 z-20 hidden md:flex flex-col gap-1 text-white/20 font-mono text-[8px] uppercase tracking-[0.4em] items-start pointer-events-none">
                 <div className="flex items-center gap-2 text-white/40">
-                    <div className="w-1 h-1 rounded-full bg-green-500 animate-pulse" />
-                    <span className="font-mono tracking-widest pt-0.5">QUANIX-NODE-092</span>
+                    <div className={`w-1 h-1 rounded-full ${syncing ? 'bg-blue-500' : 'bg-green-500'} animate-pulse`} />
+                    <span className="font-mono tracking-widest pt-0.5">{status}</span>
                 </div>
             </div>
 
-            <div className="absolute bottom-10 right-10 z-20 hidden md:flex flex-col gap-1 text-white/20 font-mono text-[8px] uppercase tracking-[0.4em] items-end">
+            <div className="absolute bottom-10 right-10 z-20 hidden md:flex flex-col gap-1 text-white/20 font-mono text-[8px] uppercase tracking-[0.4em] items-end pointer-events-none">
                 <span className="text-white/40 font-mono tracking-widest pt-0.5">SIGNAL: 100% / 0.12MS</span>
             </div>
         </section>

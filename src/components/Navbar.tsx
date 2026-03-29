@@ -15,13 +15,18 @@ export default function Navbar() {
 
             {/* Navigation Links */}
             <div className="hidden lg:flex items-center gap-10 bg-white/5 backdrop-blur-2xl px-10 py-3.5 rounded-full border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.8)]">
-                {['Terminal', 'Market', 'Intelligence', 'Network'].map((item) => (
+                {[
+                    { name: 'Terminal', path: '/terminal' },
+                    { name: 'Market', path: '/leaderboard' },
+                    { name: 'Intelligence', path: '/how-it-works' },
+                    { name: 'Network', path: '/docs' }
+                ].map((item) => (
                     <Link
-                        key={item}
-                        href="#"
+                        key={item.name}
+                        href={item.path}
                         className="font-tourney text-[9px] text-white/50 hover:text-white uppercase tracking-[0.3em] font-black transition-all hover:scale-110"
                     >
-                        {item}
+                        {item.name}
                     </Link>
                 ))}
             </div>

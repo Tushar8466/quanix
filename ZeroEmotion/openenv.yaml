@@ -1,0 +1,35 @@
+name: "ZeroEmotion"
+version: "1.0.0"
+description: "High-latency Stock Trading AI Environment focusing purely on data-driven autonomous strategy free of human sentiment."
+author: "Antigravity AI Agent"
+tags: ["finance", "trading", "stock-market", "reinforcement-learning", "yfinance"]
+
+environment:
+  name: "ZeroEmotion-v1"
+  difficulty_levels: ["easy", "medium", "hard"]
+  max_steps: 90
+  reward_range: [-1.0, 1.0]
+
+action_space:
+  description: "Discrete actions per stock: BUY(0), SELL(1), HOLD(2). MultiDiscrete allows simultaneous action across portfolios."
+  type: MultiDiscrete
+  shape: [3]
+
+observation_space:
+  description: "Flattened array containing Cash Balance, followed by Price, Holdings, MA5, MA20, RSI per active stock."
+  type: Box
+
+scoring:
+  easy:
+    target: "5% Minimum Return"
+    metric: "total_return / 0.05"
+  medium:
+    target: "Sharpe Ratio 2.0 Benchmark"
+    metric: "sharpe_ratio / 2.0"
+  hard:
+    target: "Risk-Adjusted Maximum Gain"
+    metric: "Total Return + Sharpe Ratio - Max Drawdown (capped to 1.0)"
+
+huggingface:
+  sdk: "docker"
+  app_port: 7860

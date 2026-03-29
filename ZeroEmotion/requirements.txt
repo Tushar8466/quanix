@@ -1,0 +1,9 @@
+yfinance
+gymnasium
+pandas
+numpy
+fastapi
+uvicorn
+gradio
+torch
+stable-baselines3
