@@ -10,6 +10,11 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-tourney: var(--font-tourney);
+}
+
+.font-tourney {
+  font-family: var(--font-tourney), cursive;
 }
 
 @media (prefers-color-scheme: dark) {
