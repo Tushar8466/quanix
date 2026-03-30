@@ -1,13 +1,31 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Spline from '@splinetool/react-spline';
 
 export default function Hero() {
     const [syncing, setSyncing] = useState(false);
     const [status, setStatus] = useState("QUANIX-NODE-092");
+    const [telemetry, setTelemetry] = useState<string[]>(["INIT: KERNEL_LOADED", "SYNC: GLOBAL_NODES_ACTIVE", "AUTH: NEURAL_UPLINK_STABLE"]);
     const router = useRouter();
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            const logs = [
+                "DATA_STREAM: [AAPL-249.94]",
+                "SIGNAL: [BULLISH_DETECTION]",
+                "EXEC: NODE_92_UPLINK",
+                "AUTH: ENCRYPTION_ROTATED",
+                "PING: 0.12MS [LONDON]",
+                "STATE: CONVERGENCE_OPTIMAL",
+                "MEMORY: 32PB_ALLOCATED",
+                "SECURITY: [SHIELD_ACTIVE]"
+            ];
+            setTelemetry(prev => [...prev.slice(-3), logs[Math.floor(Math.random() * logs.length)]]);
+        }, 3000);
+        return () => clearInterval(interval);
+    }, []);
 
     const handleSync = async () => {
         setSyncing(true);
@@ -55,7 +73,7 @@ export default function Hero() {
                     Autonomous Intelligence • Global Signal
                 </div>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-                    <button 
+                    <button
                         onClick={handleSync}
                         disabled={syncing}
                         className={`px-10 py-3.5 ${syncing ? 'bg-white/20 text-white/50 cursor-not-allowed' : 'bg-white text-black hover:scale-105 active:scale-95'} font-black font-tourney text-[9px] uppercase tracking-[0.2em] rounded-full transition-all shadow-[0_0_40px_rgba(255,255,255,0.2)]`}
@@ -70,10 +88,13 @@ export default function Hero() {
 
             {/* Telemetry HUD (Bottom Sides) */}
             <div className="absolute bottom-10 left-10 z-20 hidden md:flex flex-col gap-1 text-white/20 font-mono text-[8px] uppercase tracking-[0.4em] items-start pointer-events-none">
-                <div className="flex items-center gap-2 text-white/40">
+                <div className="flex items-center gap-2 text-white/60 mb-2">
                     <div className={`w-1 h-1 rounded-full ${syncing ? 'bg-blue-500' : 'bg-green-500'} animate-pulse`} />
                     <span className="font-mono tracking-widest pt-0.5">{status}</span>
                 </div>
+                {telemetry.map((log, i) => (
+                    <div key={i} className="opacity-40 animate-in fade-in slide-in-from-left duration-700">{log}</div>
+                ))}
             </div>
 
             <div className="absolute bottom-10 right-10 z-20 hidden md:flex flex-col gap-1 text-white/20 font-mono text-[8px] uppercase tracking-[0.4em] items-end pointer-events-none">

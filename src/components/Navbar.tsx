@@ -24,7 +24,7 @@ export default function Navbar() {
                     { name: 'Arena', path: '/arena' },
                     { name: 'Matrix', path: '/matrix' },
                     { name: 'Market', path: '/leaderboard' },
-                    { name: 'Intelligence', path: '/how-it-works' },
+                    { name: 'Intelligence', path: '/intelligence' },
                     { name: 'Network', path: '/docs' }
                 ].map((item) => {
                     const isActive = pathname === item.path;
